@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="register.css">
+</head>
+<style>
+    body {
+  font-family: 'Poppins', sans-serif;
+  background: #e0e5ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* Neumorphism Card */
+.container {
+  background: #e0e5ec;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 10px 10px 20px #c9ced6,
+              -10px -10px 20px #ffffff;
+  width: 350px;
+  text-align: center;
+}
+
+/* Logo */
+.logo {
+  background: #e0e5ec;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 8px 8px 15px #c9ced6,
+              inset -8px -8px 15px #ffffff;
+}
+
+.logo img {
+  width: 50px;
+  height: 50px;
+}
+
+/* Title */
+h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+/* Input Fields */
+form input {
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border: none;
+  outline: none;
+  border-radius: 30px;
+  background: #e0e5ec;
+  box-shadow: inset 5px 5px 10px #c9ced6,
+              inset -5px -5px 10px #ffffff;
+  font-size: 15px;
+  color: #333;
+}
+
+/* Button */
+form button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(145deg, #00aaff, #0099e6);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 4px 4px 10px #c9ced6,
+              -4px -4px 10px #ffffff;
+  transition: 0.2s ease;
+}
+
+form button:hover {
+  background: linear-gradient(145deg, #0099e6, #00aaff);
+}
+
+/* Sign In */
+.signin {
+  display: block;
+  margin-top: 20px;
+  font-size: 14px;
+  text-decoration: none;
+  color: #007acc;
+}
+#a{
+    display: flex;
+    margin-left: 60px;
+    margin-top: 10px;
+
+}
+</style>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="https://imgs.search.brave.com/rWW5Zt4EPFf-p9hk69q38R0yQqCOSbmy4PEd8GdRz0o/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/cG5nYWxsLmNvbS93/cC1jb250ZW50L3Vw/bG9hZHMvMS9CYW5r/LVBORy5wbmc" alt="Bank Logo">
+    </div>
+    <h2>My Bank</h2>
+    
+    <form>
+     
+      <input type="text" placeholder="Account number" required>
+      <input type="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+<div id="a">
+    <a href="#" class="signin">forgot password</a>
+
+    <a>OR</a>
+
+    <a href="#" class="signin">Sign up</a>
+    </div>
+  </div>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    const forgotLink = document.querySelector('.signin');
+
+    // Load users from localStorage or use memory
+    try {
+        const storedUsers = localStorage.getItem('bankUsers');
+        if (storedUsers) {
+            window.bankUsers = JSON.parse(storedUsers);
+        }
+    } catch(e) {
+        console.log('localStorage not available');
+    }
+
+    if (!window.bankUsers) {
+        window.bankUsers = [];
+    }
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const inputs = form.querySelectorAll('input');
+        const accountNumber = inputs[0].value.trim();
+        const password = inputs[1].value.trim();
+
+        if (!accountNumber || !password) {
+            alert('Please fill in all fields');
+            return;
+        }
+
+        // Find user
+        const user = window.bankUsers.find(u => 
+            u.accountNumber === accountNumber && u.password === password
+        );
+
+        if (user) {
+            // Store current user
+            window.currentUser = user;
+            try {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+            } catch(e) {
+                console.log('localStorage not available for current user');
+            }
+            
+            alert('Login successful! Redirecting...');
+            setTimeout(() => {
+                window.location.href = './page.html';
+            }, 1000);
+        } else {
+            alert('Invalid account number or password');
+        }
+    });
+
+    // Forgot password
+    if (forgotLink) {
+        forgotLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            const accountNumber = prompt('Enter your account number:');
+            
+            if (accountNumber) {
+                const user = window.bankUsers.find(u => u.accountNumber === accountNumber);
+                
+                if (user) {
+                    alert(`Your password is: ${user.password}`);
+                } else {
+                    alert('Account number not found');
+                }
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>

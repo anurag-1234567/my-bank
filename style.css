@@ -1,0 +1,165 @@
+.aa
+{
+    display: flex;
+
+}
+.b
+{
+  color: blue;  
+  font-size: 25px;
+}
+
+.bb
+{
+    display: flex;
+}
+#homelogo
+{
+margin-left: 900px;
+margin-top: 30px;
+}
+.register
+{
+    padding-left: 3px;
+    font-size: 20px;
+    color: blue;
+    margin-top: 26px;
+}
+.btn1
+{
+
+  height: 35px; 
+  margin-top: 22px; 
+  background-color: white;
+  border-radius: 5px;
+  border-color: blue;
+  color: blue;
+  margin-left: 9px;
+}
+.honline
+{
+    color: blue;
+    font-size: 40px;
+    margin-left: 180px;
+}
+.maindiv
+{
+    display: flex;
+    
+    margin-left: 40px;
+    gap: 200px;
+}
+.div1
+{
+    width: 80%;
+    
+}
+.btn2
+{
+   color: white; 
+  background-color:blue;
+  border-color: blue;
+   border-radius:5px;
+   height: 40px;
+   width: 100px;
+}
+
+.seconddiv
+{
+    display: flex;
+}
+.head2
+{
+color: blue;
+font-size: 50px;
+margin-left: 90px;
+}
+
+.onlinebank
+{
+   color: blue;
+font-size: 30px; 
+text-align: center;
+}
+
+
+
+.footer {
+  background: #f8f9fa;
+  color: #333;
+  padding-top: 20px;
+  text-align: center;
+  border-top: 1px solid #ddd;
+}
+
+/* Social section */
+.footer .social {
+  border-bottom: 1px solid #ddd;
+  padding: 15px;
+}
+.footer .social p {
+  margin: 0;
+  color: #444;
+}
+.footer .social-icons {
+  margin-top: 10px;
+}
+.footer .social-icons a {
+  margin: 0 8px;
+  color: #0d6efd;
+  font-size: 18px;
+  transition: 0.3s;
+}
+.footer .social-icons a:hover {
+  color: #333;
+}
+
+/* Footer content grid */
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 30px;
+  text-align: left;
+}
+.footer-col h3 {
+  color: #0d6efd;
+  margin-bottom: 15px;
+}
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+.footer-col ul li a {
+  text-decoration: none;
+  color: #333;
+  transition: 0.3s;
+}
+.footer-col ul li a:hover {
+  color: #0d6efd;
+}
+.footer-col p {
+  margin: 8px 0;
+  color: #555;
+}
+.footer-col i {
+  margin-right: 8px;
+  color: #0d6efd;
+}
+
+/* Bottom */
+.footer-bottom {
+  padding: 15px;
+  background: #e9ecef;
+}
+.footer-bottom a {
+  text-decoration: none;
+  color: #0d6efd;
+  font-weight: bold;
+}
+.footer-bottom a:hover {
+  text-decoration: underline;
+}
